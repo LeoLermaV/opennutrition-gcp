@@ -61,7 +61,7 @@ The corrections listed under each finding have been applied to the other documen
 ### F7. Minor: the cost table omitted egress
 
 - **Where:** the Cost section of [README.md](../README.md#cost).
-- **Evidence:** [Cloud Run pricing](https://cloud.google.com/run/pricing) says the free gigabyte is "within North America"; the [Free Tier page](https://docs.cloud.google.com/free/docs/free-cloud-features) says "from North America". Which applies to New Zealand could not be determined.
+- **Evidence:** [Cloud Run pricing](https://cloud.google.com/run/pricing) says the free gigabyte is "within North America"; the [Free Tier page](https://docs.cloud.google.com/free/docs/free-cloud-features) says "from North America". Which applies to traffic leaving North America could not be determined.
 - **Worst case:** [US$0.12 to US$0.19 per GiB](https://cloud.google.com/vpc/network-pricing) from the first byte. At an estimated 60 MB a month that is a few cents. Traffic between Cloud Run and the VM is charged at US$0.01 per GiB across zones.
 - **Applied:** both rows added to the cost table.
 
