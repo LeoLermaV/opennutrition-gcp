@@ -27,11 +27,14 @@ jobs:
           echo "$SHA256  $RUNNER_TEMP/terraform.zip" | sha256sum -c -
           unzip -q "$RUNNER_TEMP/terraform.zip" terraform -d "$RUNNER_TEMP"
       - name: Check formatting
-        run: "$RUNNER_TEMP/terraform" fmt -check -diff -recursive infra
+        run: |
+          "$RUNNER_TEMP/terraform" fmt -check -diff -recursive infra
       - name: Initialise without a backend
-        run: "$RUNNER_TEMP/terraform" -chdir=infra init -backend=false -input=false -lockfile=readonly
+        run: |
+          "$RUNNER_TEMP/terraform" -chdir=infra init -backend=false -input=false -lockfile=readonly
       - name: Validate
-        run: "$RUNNER_TEMP/terraform" -chdir=infra validate
+        run: |
+          "$RUNNER_TEMP/terraform" -chdir=infra validate
 
   tflint:
     name: tflint
@@ -50,7 +53,8 @@ jobs:
           echo "$SHA256  $RUNNER_TEMP/tflint.zip" | sha256sum -c -
           unzip -q "$RUNNER_TEMP/tflint.zip" tflint -d "$RUNNER_TEMP"
       - name: Lint
-        run: "$RUNNER_TEMP/tflint" --chdir=infra
+        run: |
+          "$RUNNER_TEMP/tflint" --chdir=infra
 
   trivy:
     name: trivy
@@ -69,7 +73,8 @@ jobs:
           echo "$SHA256  $RUNNER_TEMP/trivy.tgz" | sha256sum -c -
           tar -xzf "$RUNNER_TEMP/trivy.tgz" -C "$RUNNER_TEMP" trivy
       - name: Scan configuration
-        run: "$RUNNER_TEMP/trivy" config --exit-code 1 infra
+        run: |
+          "$RUNNER_TEMP/trivy" config --exit-code 1 infra
 
   gitleaks:
     name: gitleaks
@@ -89,4 +94,5 @@ jobs:
           echo "$SHA256  $RUNNER_TEMP/gitleaks.tgz" | sha256sum -c -
           tar -xzf "$RUNNER_TEMP/gitleaks.tgz" -C "$RUNNER_TEMP" gitleaks
       - name: Scan full history
-        run: "$RUNNER_TEMP/gitleaks" git --redact --verbose .
+        run: |
+          "$RUNNER_TEMP/gitleaks" git --redact --verbose .
