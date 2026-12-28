@@ -1,0 +1,25 @@
+# Terraform state, plans and variables
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+tfplan*
+*.tfvars
+*.tfvars.json
+crash.log
+crash.*.log
+
+# Secrets
+.env
+.env.*
+*.pem
+*.key
+
+# Data and database dumps
+data/
+backups/
+*.dump
+*.sql
+*.sql.gz
+
+.DS_Store

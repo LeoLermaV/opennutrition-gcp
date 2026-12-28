@@ -1,0 +1,8 @@
+# Copy to terraform.tfvars, which git ignores.
+project_id      = "your-project-id"
+billing_account = "000000-000000-000000"
+alert_email     = "you@example.com"
+
+# Turn these on in stages, as the runbook describes.
+# app_enabled = true
+# app_public  = true
